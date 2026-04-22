@@ -1,0 +1,15 @@
+<%- include("../partials/header") %>
+
+<h2><i class="bi bi-person-badge"></i> <%= employee.name %></h2>
+
+<ul class="list-group mt-4">
+  <li class="list-group-item"><strong>Position:</strong> <%= employee.position %></li>
+  <li class="list-group-item"><strong>Department:</strong> <%= employee.department %></li>
+  <li class="list-group-item"><strong>Email:</strong> <%= employee.email %></li>
+  <li class="list-group-item"><strong>Salary:</strong> ₹ <%= employee.salary %></li>
+  <li class="list-group-item"><strong>Joined:</strong> <%= employee.createdAt.toDateString() %></li>
+</ul>
+
+<a href="/employees" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left-circle"></i> Back</a>
+
+<%- include("../partials/footer") %>

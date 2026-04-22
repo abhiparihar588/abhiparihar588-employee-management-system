@@ -1,0 +1,8 @@
+node_modules/
+.env
+package-lock.json
+
+# Ignore uploads but keep the directory (optional but good practice)
+public/uploads/*
+!public/uploads/default.png
+!public/uploads/emp_image.jpg

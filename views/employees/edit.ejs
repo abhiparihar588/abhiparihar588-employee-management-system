@@ -1,0 +1,24 @@
+<%- include("../partials/header") %>
+<h2 class="text-center mb-4">Edit Employee</h2>
+<form action="/employees/<%= employee._id %>?_method=PUT" method="POST" enctype="multipart/form-data" class="w-50 mx-auto bg-light p-4 rounded shadow">
+  <div class="mb-3">
+    <label>Name</label>
+    <input type="text" name="employee[name]" class="form-control" value="<%= employee.name %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Email</label>
+    <input type="email" name="employee[email]" class="form-control" value="<%= employee.email %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Role</label>
+    <input type="text" name="employee[role]" class="form-control" value="<%= employee.role %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Upload Image</label>
+    <input type="file" name="image" class="form-control">
+    <% if (employee.image) { %>
+      <img src="<%= employee.image %>" class="mt-2" width="100" height="100">
+    <% } %>
+  </div>
+  <button class="btn btn-primary w-100">Update Employee</button>
+</form>

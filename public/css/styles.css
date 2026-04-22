@@ -1,0 +1,12 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgb(226, 216, 166);
+}
+
+.card{
+   background-color: aliceblue;
+}
+.btn:hover {
+  transform: scale(1.02);
+  transition: all 0.3s ease-in-out;
+}

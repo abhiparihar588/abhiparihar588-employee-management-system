@@ -1,0 +1,27 @@
+<%- include("../partials/header") %>
+
+<h2 class="mb-4 text-center">All Employees</h2>
+<div class="row">
+  <% employees.forEach(emp => { %>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow h-100">
+        <img src="<%= emp.image %>" class="card-img-top" style="height: 220px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title"><%= emp.name %></h5>
+          <p class="card-text"><strong>Email:</strong> <%= emp.email %></p>
+          <p class="card-text"><strong>Role:</strong> <%= emp.role %></p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <a href="/employees/<%= emp._id %>/edit" class="btn btn-warning btn-sm">
+            <i class="bi bi-pencil-square"></i> Edit
+          </a>
+          <form action="/employees/<%= emp._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure?')">
+            <button class="btn btn-danger btn-sm">
+              <i class="bi bi-trash-fill"></i> Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
